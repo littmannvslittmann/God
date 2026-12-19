@@ -49,7 +49,7 @@ const API_URL = process.env.DERIV_WS_URL || 'wss://api.derivws.com/trading/v1/op
 let ws;
 
 // ─── Indicator Configuration ──────────────────────────────────────────────────
-const COOLDOWN_CANDLES   = 2;        // Candles to wait before the EMA50 touch alert can fire again (max one alert per candle)
+const COOLDOWN_CANDLES   = 2;        // Candles to wait before the EMA20 touch alert can fire again (max one alert per candle)
 
 // ─── KAMA configuration ────────────────────────────────────────────────────────
 // Kaufman Adaptive Moving Average. The period is the efficiency-ratio lookback;
@@ -58,13 +58,13 @@ const KAMA_FAST          = 2;
 const KAMA_SLOW          = 30;
 
 // Moving averages tracked by this script. `id` is the key used for state and alerts.
-// (KAMA8 + EMA50)
+// (KAMA8 + EMA20)
 const MAS = [
   { id: 'kama8',  type: 'kama', period: 8,  emoji: '8️⃣'   },
-  { id: 'ema50',  type: 'ema',  period: 50, emoji: '5️⃣0️⃣' }
+  { id: 'ema20',  type: 'ema',  period: 20, emoji: '2️⃣0️⃣' }
 ];
 const MA_IDS            = MAS.map(m => m.id);
-const TOUCH_ALERT_MAS   = [];                // MAs used to detect a "touch" and fire the touch alert at the candle close (DISABLED - put 'ema50' back in the list to enable)
+const TOUCH_ALERT_MAS   = ['ema20'];         // MAs used to detect a "touch" and fire the touch alert at the candle close (set to [] to disable)
 const maById = id => MAS.find(m => m.id === id);
 const maLabel = id => id.toUpperCase();
 
@@ -116,14 +116,14 @@ const ARSI_EMOJIS = {
 
 // ─── Symbols & timeframes ─────────────────────────────────────────────────────
 const SYMBOLS    = ['stpRNG'];   // Step Index (R_10 replaced, Volatility 25 disabled)
-const TIMEFRAMES = ['15min'];
+const TIMEFRAMES = ['30min'];
 
-const timeframeMap = { '15min': 900 }; // 15 mins = 300 seconds
+const timeframeMap = { '30min': 1800 }; // 30 mins = 1800 seconds
 
 const displayNames = {
   'stpRNG':  'Step Index',
   'R_25':    'Volatility 25 Index',
-  '15min':   '15 mins'
+  '30min':  '30 mins'
 };
 
 const MAX_HISTORICAL_CANDLES = 5000;
@@ -197,7 +197,7 @@ async function sendTelegramNotification(message, dedupKey) {
 // ─── Alert batching & message format ───────────────────────────────────────────
 // Alerts raised on the same tick/candle (EMA touches, RSI zones, candle streaks) are collected and sent as ONE
 // message that says what happened, e.g.
-//   🧱 📈 *Volatility 25 Index* · 5 mins
+//   🧱 📈 *Volatility 25 Index* · 30 mins
 //   • RSI entered the *Resistance zone* (RSI 61.40)
 //   • RSI is now *BULLISH* - crossed above its EMA, in the *Resistance zone* (RSI 61.40 / EMA 59.80)
 //
@@ -724,7 +724,7 @@ function updateCurrentCandle(symbol, price, timestamp) {
 
         startAlertBatch();
 
-        // EMA50 touch (candle range reaches the EMA50), checked at the close
+        // EMA20 touch (candle range reaches the EMA20), checked at the close
         TOUCH_ALERT_MAS.forEach(id => checkMATouchClosed(symbol, timeframe, id, closedCandle));
 
         // Check for pullback candle streaks (candle colour + EMA pullback), on the closed candle
