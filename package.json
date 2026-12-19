@@ -1,8 +1,9 @@
 {
-  "name": "deriv-ema-indicator",
+  "name": "deriv-rsi-kama-alerts",
   "version": "1.0.0",
-  "description": "Deriv EMA touch/no-touch and consecutive-candle streak alert bot with Telegram notifications",
+  "description": "Deriv EMA/KAMA + RSI Adaptive Zones indicator that sends Telegram alerts",
   "main": "indicators.js",
+  "private": true,
   "scripts": {
     "start": "node indicators.js"
   },
@@ -11,7 +12,5 @@
   },
   "dependencies": {
     "ws": "^8.18.0"
-  },
-  "license": "UNLICENSED",
-  "private": true
+  }
 }
