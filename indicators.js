@@ -116,14 +116,14 @@ const ARSI_EMOJIS = {
 
 // ─── Symbols & timeframes ─────────────────────────────────────────────────────
 const SYMBOLS    = ['stpRNG'];   // Step Index (R_10 replaced, Volatility 25 disabled)
-const TIMEFRAMES = ['30min'];
+const TIMEFRAMES = ['5min'];
 
-const timeframeMap = { '30min': 1800 }; // 30 mins = 1800 seconds
+const timeframeMap = { '5min': 300 }; // 30 mins = 1800 seconds
 
 const displayNames = {
   'stpRNG':  'Step Index',
   'R_25':    'Volatility 25 Index',
-  '30min':  '30 mins'
+  '5min':  '5 mins'
 };
 
 const MAX_HISTORICAL_CANDLES = 5000;
