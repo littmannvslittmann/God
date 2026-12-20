@@ -14,9 +14,11 @@ const WebSocket = require('ws');
  *   PORT                 (set by Railway) small status page + /health
  */
 
-// ─── Telegram configuration (from environment variables) ──────────────────────
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID   || '';
+// ─── Telegram configuration ───────────────────────────────────────────────────
+// Hardcoded below. Railway variables TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID override them if set.
+// Keep the GitHub repo PRIVATE, anyone who can read this file can use the bot.
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '8809509406:AAEOH2jrzNJNkrDPSh0EvN5pAO9qdMuJpB8';
+const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID   || '6456659526';
 
 // ─── Logging (console + in-memory buffer for the status page) ─────────────────
 const MAX_LOG_LINES = 300;
@@ -118,12 +120,12 @@ const ARSI_EMOJIS = {
 const SYMBOLS    = ['stpRNG'];   // Step Index (R_10 replaced, Volatility 25 disabled)
 const TIMEFRAMES = ['5min'];
 
-const timeframeMap = { '5min': 300 }; // 30 mins = 1800 seconds
+const timeframeMap = { '5min': 300 }; // 5 mins = 300 seconds
 
 const displayNames = {
   'stpRNG':  'Step Index',
   'R_25':    'Volatility 25 Index',
-  '5min':  '5 mins'
+  '5min':   '5 mins'
 };
 
 const MAX_HISTORICAL_CANDLES = 5000;
@@ -197,7 +199,7 @@ async function sendTelegramNotification(message, dedupKey) {
 // ─── Alert batching & message format ───────────────────────────────────────────
 // Alerts raised on the same tick/candle (EMA touches, RSI zones, candle streaks) are collected and sent as ONE
 // message that says what happened, e.g.
-//   🧱 📈 *Volatility 25 Index* · 30 mins
+//   🧱 📈 *Volatility 25 Index* · 5 mins
 //   • RSI entered the *Resistance zone* (RSI 61.40)
 //   • RSI is now *BULLISH* - crossed above its EMA, in the *Resistance zone* (RSI 61.40 / EMA 59.80)
 //
