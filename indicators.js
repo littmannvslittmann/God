@@ -51,7 +51,7 @@ const API_URL = process.env.DERIV_WS_URL || 'wss://api.derivws.com/trading/v1/op
 let ws;
 
 // ─── Indicator Configuration ──────────────────────────────────────────────────
-const COOLDOWN_CANDLES   = 4;        // Candles to wait before the EMA20 touch alert can fire again (max one alert per candle)
+const COOLDOWN_CANDLES   = 2;        // Candles to wait before the EMA20 touch alert can fire again (max one alert per candle)
 
 // ─── KAMA configuration ────────────────────────────────────────────────────────
 // Kaufman Adaptive Moving Average. The period is the efficiency-ratio lookback;
@@ -66,7 +66,7 @@ const MAS = [
   { id: 'ema20',  type: 'ema',  period: 20, emoji: '2️⃣0️⃣' }
 ];
 const MA_IDS            = MAS.map(m => m.id);
-const TOUCH_ALERT_MAS   = ['ema20'];         // MAs used to detect a "touch" and fire the touch alert at the candle close (set to [] to disable)
+const TOUCH_ALERT_MAS   = [];                // MAs used to detect a "touch" and fire the touch alert at the candle close (DISABLED - put 'ema20' back in the list to enable)
 const maById = id => MAS.find(m => m.id === id);
 const maLabel = id => id.toUpperCase();
 
