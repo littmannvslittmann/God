@@ -51,7 +51,7 @@ const API_URL = process.env.DERIV_WS_URL || 'wss://api.derivws.com/trading/v1/op
 let ws;
 
 // ─── Indicator Configuration ──────────────────────────────────────────────────
-const COOLDOWN_CANDLES   = 2;        // Candles to wait before the EMA20 touch alert can fire again (max one alert per candle)
+const COOLDOWN_CANDLES   = 4;        // Candles to wait before the EMA20 touch alert can fire again (max one alert per candle)
 
 // ─── KAMA configuration ────────────────────────────────────────────────────────
 // Kaufman Adaptive Moving Average. The period is the efficiency-ratio lookback;
