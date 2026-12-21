@@ -98,7 +98,7 @@ const CONSECUTIVE_EMOJIS = {
 // Only two kinds of notification, both sent when the candle CLOSES:
 //   1) ZONE TOUCH - the RSI range (high..low) touches Resistance, Support, Overbought or Oversold.
 //   2) KAMA TOUCH - the RSI range (high..low) touches the KAMA drawn on the RSI.
-const ARSI_LENGTH            = 21;      // RSI length
+const ARSI_LENGTH            = 5;      // RSI length
 const ARSI_ALERT_ZONE_TOUCH  = true;   // alert when the RSI touches a zone
 const ARSI_ALERT_KAMA_TOUCH  = false;   // alert when the RSI touches its KAMA
 const ARSI_KAMA_LENGTH       = 8;      // length of the KAMA drawn on the RSI (uses KAMA_FAST / KAMA_SLOW above)
